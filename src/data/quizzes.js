@@ -1,6 +1,7 @@
 import { QUIZZES_EXTRA } from './quizzesExtra.js';
+import { QUIZZES_CALC } from './quizzesCalc.js';
 
-export const QUIZZES = {
+const BASE_QUIZZES = {
   ...QUIZZES_EXTRA,
   ch1: [
     {
@@ -515,3 +516,7 @@ export const QUIZZES = {
     },
   ],
 };
+
+export const QUIZZES = Object.fromEntries(
+  Object.keys(BASE_QUIZZES).map((k) => [k, [...BASE_QUIZZES[k], ...(QUIZZES_CALC[k] || [])]])
+);
