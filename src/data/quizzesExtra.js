@@ -1,0 +1,453 @@
+export const QUIZZES_EXTRA = {
+  ch5_6: [
+    {
+      q: 'Vì sao tìm kiếm quay lui (Backtracking) cho bài toán CSP chỉ cần chọn đúng MỘT biến để phân nhánh tại mỗi nút, giảm số lá từ n!·d^n xuống d^n?',
+      options: [
+        'Vì mọi ràng buộc CSP đều là ràng buộc đơn nguyên (unary)',
+        'Nhờ tính giao hoán (commutativity): thứ tự gán giá trị cho các biến không làm thay đổi trạng thái kết quả',
+        'Vì CSP luôn sử dụng tìm kiếm theo chiều rộng (BFS)',
+        'Vì miền giá trị của biến CSP luôn là miền liên tục',
+      ],
+      answer: 1,
+      explain: 'Trong CSP, gán WA=red rồi NT=green cho cùng một trạng thái như gán NT=green rồi WA=red (commutativity), nên mỗi nút chỉ cần phân nhánh theo một biến chưa gán.',
+    },
+    {
+      q: 'Phát biểu nào phân biệt ĐÚNG vai trò của ba heuristic MRV, Degree và Least-Constraining-Value (LCV) trong CSP?',
+      options: [
+        'MRV và LCV dùng để chọn biến; Degree dùng để sắp xếp giá trị',
+        'MRV chọn biến còn ít giá trị hợp lệ nhất (fail-first), Degree làm tie-breaker chọn biến có nhiều ràng buộc nhất với biến chưa gán, còn LCV dùng để sắp xếp GIÁ TRỊ của biến đã chọn',
+        'Cả ba heuristic đều chọn giá trị sao cho loại trừ nhiều lựa chọn nhất của láng giềng',
+        'LCV chỉ dùng khi cần tìm tất cả mọi nghiệm của CSP',
+      ],
+      answer: 1,
+      explain: 'MRV và Degree chọn BIẾN (fail-first để phát hiện ngõ cụt sớm; trên bản đồ Úc SA có degree 5); LCV chọn GIÁ TRỊ loại bỏ ít lựa chọn nhất của các biến kề (fail-last để giữ cơ hội có nghiệm).',
+    },
+    {
+      q: 'Trong bài toán tô màu bản đồ Úc, tình huống nào Forward Checking (FC) KHÔNG phát hiện được nhưng Arc Consistency (AC-3) phát hiện ra ngay?',
+      options: [
+        'Một biến chưa gán có miền giá trị trở thành rỗng ngay sau khi gán biến kề nó',
+        'Hai biến chưa gán kề nhau (như NT và SA) cùng bị ép chỉ còn duy nhất một giá trị giống nhau là {blue}',
+        'Vi phạm ràng buộc đơn nguyên (unary constraint)',
+        'Phép gán đầy đủ vi phạm ràng buộc giữa hai biến đã gán',
+      ],
+      answer: 1,
+      explain: 'Forward Checking chỉ xóa giá trị mâu thuẫn từ biến vừa gán sang láng giềng trực tiếp, không lan truyền ràng buộc giữa hai biến chưa gán với nhau; AC-3 lan truyền cung nên phát hiện ngay NT và SA xung đột.',
+    },
+    {
+      q: 'Độ phức tạp thời gian trường hợp xấu nhất của thuật toán AC-3 (n biến, kích thước miền tối đa d) và tên gọi tương đương của Arc Consistency trong thang k-consistency là gì?',
+      options: [
+        'O(n·d^2) và 1-consistency',
+        'O(n^2·d^3) và 2-consistency',
+        'O(n^2·d^2) và 3-consistency',
+        'O(d^n) và strong n-consistency',
+      ],
+      answer: 1,
+      explain: 'AC-3 có tối đa O(n^2) cung, mỗi cung vào hàng đợi tối đa d lần, mỗi lần kiểm tra mất O(d^2) nên tổng là O(n^2·d^3). Trong thang k-consistency: 1 = node, 2 = arc, 3 = path consistency.',
+    },
+    {
+      q: 'Khi đồ thị ràng buộc (constraint graph) của một CSP có cấu trúc dạng CÂY (tree), CSP giải được không cần quay lui với độ phức tạp bao nhiêu? Và công thức độ rộng cây (tree width w) của phân rã cây là gì?',
+      options: [
+        'O(n·d^2); tree width = (kích thước bài toán con lớn nhất) − 1',
+        'O(d^n); tree width = số nút của đồ thị',
+        'O(n^2·d^3); tree width = kích thước bài toán con lớn nhất',
+        'O(n·log d); tree width = số cạnh trong chu trình dài nhất',
+      ],
+      answer: 0,
+      explain: 'CSP dạng cây giải trong O(n·d^2) bằng cách làm arc-consistent từ lá lên gốc rồi gán từ gốc xuống lá. Trong tree decomposition, tree width w = (cỡ nhóm biến lớn nhất) − 1, giải trong O(n·d^(w+1)).',
+    },
+    {
+      q: 'Vì sao tìm kiếm cục bộ Min-Conflicts có thể giải bài toán 1 triệu quân hậu (n-Queens) chỉ trong khoảng ~50 bước (gần như độc lập với n)?',
+      options: [
+        'Vì Min-Conflicts sử dụng cắt tỉa Alpha-Beta',
+        'Vì bài toán n-Queens có mật độ nghiệm phân bố rất dày trong không gian trạng thái đầy đủ (complete-state formulation)',
+        'Vì đồ thị ràng buộc của n-Queens là một cây không chu trình',
+        'Vì thuật toán chỉ kiểm tra các cung có hướng',
+      ],
+      answer: 1,
+      explain: 'Min-Conflicts khởi tạo trạng thái đầy đủ và liên tục chọn ngẫu nhiên biến đang xung đột rồi đổi sang giá trị ít xung đột nhất. Với n-Queens, nghiệm rất dày nên thời gian giải gần như hằng số theo n.',
+    },
+    {
+      q: 'Xét cây trò chơi Minimax 2-ply (AIMA Hình 6.2): nút gốc MAX có ba nút con MIN là B (các lá 3, 12, 8), C (các lá 2, 4, 6), và D (các lá 14, 5, 2). Giá trị Minimax tại gốc là bao nhiêu?',
+      options: [
+        '2 (chọn nhánh C hoặc D)',
+        '3 (chọn nhánh B)',
+        '12 (lấy giá trị lớn nhất của B)',
+        '14 (lấy giá trị lớn nhất toàn cây)',
+      ],
+      answer: 1,
+      explain: 'Các nút MIN chọn giá trị nhỏ nhất: B = min(3,12,8) = 3; C = min(2,4,6) = 2; D = min(14,5,2) = 2. Nút gốc MAX chọn max(3, 2, 2) = 3 (nhánh B).',
+    },
+    {
+      q: 'Trong cắt tỉa Alpha-Beta (Alpha-Beta Pruning), điều kiện cắt tỉa tại nút MIN là gì và độ phức tạp tốt nhất (khi sắp xếp nước đi tối ưu) đạt bao nhiêu?',
+      options: [
+        'Cắt khi v ≥ β; độ phức tạp O(b^m)',
+        'Cắt khi v ≤ α; độ phức tạp O(b^(m/2)), cho phép nhìn sâu gần gấp đôi Minimax với CÙNG kết quả',
+        'Cắt khi v ≤ β; độ phức tạp O(m·b)',
+        'Cắt khi v ≥ α; độ phức tạp O(b^(3m/4)) và có thể làm mất nước đi tối ưu',
+      ],
+      answer: 1,
+      explain: 'Tại nút MIN, nếu giá trị hiện tại v ≤ α (MAX đã có lựa chọn tốt hơn hoặc bằng v ở nhánh trước), MIN không thể giúp MAX cải thiện nên cắt ngay. Thứ tự nước đi tối ưu giảm độ phức tạp còn O(b^(m/2)) và bảo toàn tuyệt đối kết quả Minimax.',
+    },
+    {
+      q: 'Quiescence search và Horizon effect trong tìm kiếm trò chơi có giới hạn độ sâu (EVAL + cutoff) giải quyết/mô tả vấn đề gì?',
+      options: [
+        'Quiescence search cắt bỏ ngẫu nhiên các nước đi yếu; Horizon effect là lỗi hết bộ nhớ RAM',
+        'Quiescence search chỉ áp dụng hàm EVAL ở trạng thái yên tĩnh (mở rộng thêm các thế đang ăn quân biến động); Horizon effect là hiện tượng máy dùng nước câu giờ đẩy tổn thất không tránh được ra ngoài độ sâu tìm kiếm',
+        'Cả hai đều là cơ chế lưu thế cờ trùng lặp bằng bảng băm (transposition table)',
+        'Quiescence search chỉ dùng cho trò chơi có xúc xắc; Horizon effect chỉ xảy ra ở cây độ sâu 2',
+      ],
+      answer: 1,
+      explain: 'Gọi EVAL giữa chuỗi ăn quân sẽ đánh giá sai nghiêm trọng nên cần Quiescence search. Horizon effect (AIMA Fig 6.9) xảy ra khi chiến thuật câu giờ đẩy mất mát chắc chắn vượt quá giới hạn độ sâu (giảm nhẹ bằng singular extension).',
+    },
+    {
+      q: 'Vì sao trong Expectiminimax (trò chơi có nút ngẫu nhiên/chance node như Backgammon), phép đổi thang hàm đánh giá [1, 2, 3, 4] → [1, 20, 30, 400] có thể LÀM THAY ĐỔI nước đi tối ưu, trong khi Minimax thuần thì không?',
+      options: [
+        'Vì Expectiminimax không dùng nút MAX và MIN',
+        'Vì nút chance tính trung bình có trọng số Σ P(s)·V(s) nên hàm EVAL phải là phép biến đổi tuyến tính dương của utility kỳ vọng, còn Minimax chỉ phụ thuộc vào thứ tự lớn-nhỏ',
+        'Vì hai xúc xắc có 36 cặp kết quả hoàn toàn khác nhau',
+        'Vì Expectiminimax bỏ qua xác suất của các kết quả xúc xắc',
+      ],
+      answer: 1,
+      explain: 'Min/Max chỉ nhạy với thứ tự (biến đổi đơn điệu tăng bất kỳ không đổi quyết định). Nhưng kỳ vọng tuyến tính tại nút chance nhạy với tỉ lệ khoảng cách giữa các giá trị (AIMA Fig 6.12), đòi hỏi biến đổi tuyến tính dương.',
+    },
+  ],
+
+  ch7: [
+    {
+      q: 'Trong kiến trúc KB-AGENT (AIMA Hình 7.1), thứ tự 3 thao tác chuẩn thực hiện ở mỗi bước thời gian t là gì?',
+      options: [
+        'ASK hành động → TELL percept → TELL hành động',
+        'TELL percept vào KB → ASK KB chọn hành động → TELL hành động đã chọn vào KB',
+        'TELL hành động → ASK percept → tăng bộ đếm t',
+        'Chạy DPLL → xóa KB cũ → TELL percept mới',
+      ],
+      answer: 1,
+      explain: 'KB-AGENT lần lượt: (1) TELL câu percept ở thời điểm t; (2) ASK truy vấn tìm hành động tối ưu; (3) TELL hành động đã thực hiện để KB ghi nhận sự thay đổi của thế giới, rồi tăng t.',
+    },
+    {
+      q: 'Trong Wumpus World (Hình 7.3–7.4), agent ở [1,1] không thấy gì, sang [2,1] thấy Breeze, rồi sang [1,2] thấy Stench và KHÔNG có Breeze. Agent suy ra chắc chắn điều gì?',
+      options: [
+        'Có hố ở [2,2] và Wumpus ở [2,1]',
+        'Không có hố ở [2,2], chắc chắn có hố ở [3,1] và Wumpus ở [1,3]',
+        'Chưa thể kết luận được vị trí hố hay Wumpus nào',
+        'Vàng chắc chắn nằm ở [2,2]',
+      ],
+      answer: 1,
+      explain: 'Không Breeze ở [1,2] suy ra [2,2] không có hố; kết hợp với Breeze ở [2,1] suy ra hố phải ở [3,1]. Stench ở [1,2] và không Stench ở [2,1] loại [1,1] và [2,2], suy ra Wumpus ở [1,3]. Đây là suy luận từ sự vắng mặt của percept.',
+    },
+    {
+      q: 'Phân biệt chính xác giữa Entailment (α ⊨ β), Soundness (tính đúng đắn) và Completeness (tính đầy đủ) của một thuật toán suy diễn:',
+      options: [
+        'α ⊨ β khi β đúng trong ít nhất một model của α; Sound là suy ra mọi câu đúng',
+        'α ⊨ β khi β đúng trong MỌI model mà α đúng; Sound là chỉ suy ra các câu được entail (không bịa); Complete là suy ra được MỌI câu được entail',
+        'α ⊨ β đồng nghĩa với phép kéo theo α ⇒ β nằm trong KB; Complete nghĩa là luôn chạy trong thời gian đa thức',
+        'Sound và Complete là hai tên gọi giống nhau cho thuật toán model checking',
+      ],
+      answer: 1,
+      explain: 'Entailment (⊨) là quan hệ ngữ nghĩa trên mọi model. Thủ tục suy diễn Sound đảm bảo bảo toàn chân lý (chỉ rút ra câu thực sự được entail); Complete đảm bảo không bỏ sót bất kỳ câu nào được entail.',
+    },
+    {
+      q: 'Xét bảng chân trị logic mệnh đề (Hình 7.8): mệnh đề kéo theo P ⇒ Q nhận giá trị FALSE khi nào, và vì sao luật Wumpus phải viết B_1,1 ⇔ (P_1,2 ∨ P_2,1) thay vì dùng ⇒ một chiều?',
+      options: [
+        'P ⇒ Q chỉ sai khi P = False và Q = False; dùng ⇔ chỉ để rút ngắn ký hiệu',
+        'P ⇒ Q chỉ sai khi P = True và Q = False (đúng bất cứ khi nào tiền đề P sai); dùng ⇒ một chiều không đủ để loại bỏ model có ¬B_1,1 nhưng vẫn có hố P_1,2',
+        'P ⇒ Q sai khi P và Q khác nhau; ⇔ biểu diễn phép XOR',
+        'P ⇒ Q chỉ đúng khi có quan hệ nhân quả vật lý giữa P và Q',
+      ],
+      answer: 1,
+      explain: 'Implication P ⇒ Q đúng khi P = False (hàng F-F và F-T đều True). Nếu chỉ viết B_1,1 ⇒ (P_1,2 ∨ P_2,1), khi không có gió (¬B_1,1), mệnh đề vẫn đúng dù P_1,2 = True nên không chứng minh được ô an toàn!',
+    },
+    {
+      q: 'Theo Định lý Diễn dịch (Deduction Theorem) và nguyên lý chứng minh phản chứng (Refutation), phát biểu nào tương đương với KB ⊨ α?',
+      options: [
+        '(KB ⇒ α) là satisfiable, và (KB ∧ α) là unsatisfiable',
+        '(KB ⇒ α) là valid (hằng đúng), và (KB ∧ ¬α) là unsatisfiable (không thỏa được)',
+        '(KB ⇔ α) là valid, và (KB ∨ ¬α) là unsatisfiable',
+        '¬KB là valid, và (¬KB ∧ α) là unsatisfiable',
+      ],
+      answer: 1,
+      explain: 'Deduction theorem: KB ⊨ α ⇔ (KB ⇒ α) valid. Tương đương, không tồn tại model nào KB đúng mà α sai ⇔ (KB ∧ ¬α) unsatisfiable (nền tảng của PL-RESOLUTION).',
+    },
+    {
+      q: 'Thứ tự 4 bước chuẩn để biến đổi một câu logic mệnh đề bất kỳ sang dạng chuẩn hội CNF (Conjunctive Normal Form) là gì?',
+      options: [
+        'Khử ⇒ → Khử ⇔ → Phân phối ∧ trên ∨ → Đẩy ¬ vào trong',
+        'Khử ⇔ → Khử ⇒ → Đẩy ¬ vào trong (De Morgan & phủ định kép) → Phân phối ∨ lên trên ∧',
+        'Phân phối ∨ lên trên ∧ → Đẩy ¬ vào trong → Khử ⇔ → Khử ⇒',
+        'Đẩy ¬ vào trong → Khử ⇔ → Khử ⇒ → Phân phối ∧ lên trên ∨',
+      ],
+      answer: 1,
+      explain: 'Thứ tự bắt buộc trong AIMA [tr. 215]: (1) khử ⇔ thành hai chiều ⇒; (2) khử ⇒ thành ¬α ∨ β; (3) đẩy ¬ sát vào literal bằng De Morgan & ¬¬α ≡ α; (4) phân phối ∨ qua ∧ để tạo hội các clause.',
+    },
+    {
+      q: 'Thuật toán PL-RESOLUTION (Hình 7.12) trả về TRUE (tức KB ⊨ α) khi nào, và vì sao nói Resolution có tính "refutation completeness"?',
+      options: [
+        'Trả TRUE khi không sinh thêm được clause mới; refutation complete nghĩa là tự liệt kê mọi hệ quả của KB',
+        'Trả TRUE khi hai clause bù nhau giải ra mệnh đề rỗng (empty clause ≡ False); refutation complete nghĩa là luôn xác nhận/bác bỏ được truy vấn bằng phản chứng dù không tự sinh mọi câu như A ∨ B từ A',
+        'Trả TRUE khi mọi clause đều chứa cặp literal bù nhau (P ∨ ¬P)',
+        'Trả TRUE ngay sau khi áp dụng Modus Ponens một lần trên Horn clause',
+      ],
+      answer: 1,
+      explain: 'Empty clause tương đương False, chứng tỏ KB ∧ ¬α mâu thuẫn (unsatisfiable) ⇒ KB ⊨ α. Resolution không tự sinh tất cả câu kéo theo (vd từ A không sinh A ∨ B) nhưng luôn quyết định được bất kỳ câu truy vấn nào.',
+    },
+    {
+      q: 'Phân biệt Horn clause với Definite clause, và đặc điểm của Forward Chaining (PL-FC-ENTAILS?) trên KB dạng Horn:',
+      options: [
+        'Horn clause có ít nhất 2 literal dương; Forward Chaining là goal-directed và tốn thời gian mũ O(2^n)',
+        'Horn clause có TỐI ĐA 1 literal dương, Definite clause có ĐÚNG 1 literal dương; Forward Chaining là data-driven, sound, complete cho Horn và chạy thời gian TUYẾN TÍNH',
+        'Definite clause không có literal dương nào; Backward Chaining luôn chậm hơn Truth Table',
+        'Mọi câu CNF đều là Horn clause nên SAT giải được trong thời gian tuyến tính',
+      ],
+      answer: 1,
+      explain: 'Horn clause có tối đa 1 literal dương (gồm Definite clause = đúng 1 literal dương, và integrity constraint = 0 literal dương). PL-FC-ENTAILS? chạy theo dữ liệu (data-driven) trong thời gian tuyến tính O(n).',
+    },
+    {
+      q: 'Ba cải tiến cốt lõi giúp thuật toán DPLL nhanh hơn vượt trội so với duyệt bảng chân trị TT-ENTAILS?, và sự khác biệt về tính đầy đủ giữa DPLL với WALKSAT là gì?',
+      options: [
+        'Early termination, Pure symbol heuristic, Unit clause (unit propagation); DPLL là COMPLETE còn WALKSAT là INCOMPLETE (trả failure không chứng minh được unsatisfiable)',
+        'Random walk, Min-conflicts, Tabling; WALKSAT là COMPLETE còn DPLL là INCOMPLETE',
+        'Factoring, Skolemization, Paramodulation; cả hai đều chạy thời gian tuyến tính trong trường hợp xấu nhất',
+        'Forward checking, Arc consistency, Backjumping; cả hai đều chỉ áp dụng cho Horn clause',
+      ],
+      answer: 0,
+      explain: 'DPLL (trên CNF) dùng early termination, pure symbol và unit propagation nên đầy đủ (complete). WALKSAT là local search: tìm thấy model thì chắc chắn satisfiable, nhưng trả failure thì không kết luận được unsatisfiable.',
+    },
+    {
+      q: 'Hiện tượng chuyển pha (phase transition) của bài toán 3-CNF ngẫu nhiên xảy ra tại tỉ lệ số clause trên số symbol (m/n) xấp xỉ bao nhiêu, và đặc điểm độ khó tại vùng này là gì?',
+      options: [
+        'm/n ≈ 1.0 — đây là vùng dễ nhất cho cả DPLL và WALKSAT',
+        'm/n ≈ 4.3 — xác suất satisfiable giảm đột ngột từ ~1 xuống ~0 và các bài toán khó nhất tập trung quanh điểm này',
+        'm/n ≈ 10.0 — bài toán luôn satisfiable với mọi n',
+        'm/n ≈ 0.5 — điểm mà mọi câu 3-CNF đều trở thành Horn clause',
+      ],
+      answer: 1,
+      explain: 'Theo AIMA Hình 7.18, quanh tỉ lệ tới hạn m/n ≈ 4.3 của 3-CNF ngẫu nhiên, xác suất có nghiệm chuyển pha đột ngột và số bước tìm kiếm đạt đỉnh (khó nhất); WALKSAT vẫn nhanh hơn DPLL trong khoảng này.',
+    },
+  ],
+
+  ch8_9: [
+    {
+      q: 'Theo bảng cam kết bản thể và nhận thức (AIMA Hình 8.1), First-Order Logic (FOL) có Ontological commitment và Epistemological commitment lần lượt là gì?',
+      options: [
+        'Facts; degree of belief ∈ [0, 1]',
+        'Facts, objects, relations; true / false / unknown',
+        'Facts, objects, relations, times; degree of truth ∈ [0, 1]',
+        'Chỉ facts; true / false / unknown',
+      ],
+      answer: 1,
+      explain: 'Propositional logic chỉ cam kết facts; FOL cam kết facts, objects và relations với 3 trạng thái tri thức true/false/unknown (không có xác suất hay độ mờ). Higher-order logic chặt chẽ biểu cảm hơn FOL.',
+    },
+    {
+      q: 'Cặp lượng từ và phép nối logic tự nhiên trong FOL là gì, và vì sao viết ∃x Crown(x) ⇒ OnHead(x, John) để diễn đạt "John đội một vương miện" là SAI ý?',
+      options: [
+        '∀ đi với ∧, ∃ đi với ⇒; câu trên sai cú pháp',
+        '∀ đi với ⇒, ∃ đi với ∧; câu ∃x Crown(x) ⇒ OnHead(x, John) QUÁ YẾU vì chỉ cần tồn tại một vật bất kỳ không phải vương miện (tiền đề sai) là câu đã đúng',
+        '∀ và ∃ đều chỉ được đi với ⇔; câu trên quá mạnh',
+        '∃x Crown(x) ⇒ OnHead(x, John) chỉ đúng khi mọi đối tượng trong miền đều là vương miện',
+      ],
+      answer: 1,
+      explain: 'Quy tắc vàng AIMA [tr. 250–251]: ∀ đi với ⇒ ("mọi vua là người": ∀x King(x) ⇒ Person(x)), ∃ đi với ∧ (∃x Crown(x) ∧ OnHead(x, John)). Dùng ⇒ với ∃ làm câu đúng tầm thường với bất kỳ đối tượng nào không thỏa vế trái.',
+    },
+    {
+      q: 'Phát biểu nào ĐÚNG về thứ tự lượng từ lồng nhau và quy tắc De Morgan cho lượng từ trong FOL?',
+      options: [
+        '∀x ∃y Loves(x, y) tương đương hoàn toàn với ∃y ∀x Loves(x, y)',
+        '∃y ∀x Loves(x, y) mạnh hơn (kéo theo) ∀x ∃y Loves(x, y); và ¬∀x P(x) ≡ ∃x ¬P(x), ¬∃x P(x) ≡ ∀x ¬P(x)',
+        '¬∀x P(x) tương đương với ∀x ¬P(x)',
+        'Đổi chỗ hai lượng từ cùng loại ∀x ∀y sẽ làm thay đổi ngữ nghĩa của câu',
+      ],
+      answer: 1,
+      explain: '∃y ∀x Loves(x,y) ("có một người được tất cả yêu") kéo theo ∀x ∃y Loves(x,y) ("ai cũng yêu ai đó"), chiều ngược lại không đúng. De Morgan: phủ định ∀ thành ∃¬, phủ định ∃ thành ∀¬.',
+    },
+    {
+      q: 'Trong biểu diễn FOL cho miền mạch điện số (AIMA Mục 8.4, Hình 8.4), vì sao tác giả dùng HÀM Type(g) = XOR thay vì vị từ XOR(g), và điều gì xảy ra khi gỡ lỗi (debug) nếu quên tiên đề 1 ≠ 0?',
+      options: [
+        'Vì hàm chạy nhanh hơn vị từ; quên 1 ≠ 0 gây lỗi cú pháp BNF',
+        'Dùng hàm Type(g) đảm bảo mỗi cổng tự động có đúng một loại mà không cần viết thêm tiên đề loại trừ; nếu thiếu 1 ≠ 0, KB không chứng minh được đầu ra cổng XOR với các đầu vào khác nhau (10, 01)',
+        'Vì FOL không cho phép vị từ một ngôi (unary predicate); quên 1 ≠ 0 làm KB mâu thuẫn',
+        'Dùng hàm để biến cổng thành câu có chân trị True/False',
+      ],
+      answer: 1,
+      explain: 'Hàm ánh xạ mỗi đầu vào sang ĐÚNG MỘT giá trị, giúp khỏi viết axiom mỗi cổng không thể vừa là AND vừa là XOR. Thiếu axiom 1 ≠ 0, FOL không tự ngầm hiểu hai hằng khác tên là hai đối tượng khác nhau (khác với logic programming).',
+    },
+    {
+      q: 'So sánh Universal Instantiation (UI) và Existential Instantiation (EI), đồng thời nêu tính chất quyết định (decidability) của bài toán entailment trong FOL (Turing & Church, 1936):',
+      options: [
+        'UI chỉ dùng 1 lần với hằng mới; EI dùng nhiều lần với mọi ground term; FOL là decidable',
+        'UI thế bằng mọi ground term và dùng nhiều lần; EI thế bằng hằng Skolem MỚI chưa có trong KB, chỉ dùng 1 lần tạo KB inferentially equivalent; entailment của FOL là SEMIDECIDABLE',
+        'UI và EI đều tạo ra KB tương đương logic hoàn toàn (logically equivalent); FOL là NP-complete',
+        'Nếu KB có ký hiệu hàm, Định lý Herbrand khẳng định tập ground term là hữu hạn',
+      ],
+      answer: 1,
+      explain: 'UI thế biến bởi ground term bất kỳ (vd Father(John)). EI dùng hằng Skolem mới duy nhất 1 lần (KB mới thỏa được ⇔ KB cũ thỏa được). FOL entailment là semidecidable: nếu KB ⊨ α luôn tìm được chứng minh hữu hạn (Herbrand), nếu không kéo theo có thể chạy vô hạn.',
+    },
+    {
+      q: 'Kết quả của UNIFY(Knows(Father(y), y), Knows(x, x)) là gì, và tác động của việc kiểm tra xuất hiện (Occur Check) trong thuật toán UNIFY và Prolog ra sao?',
+      options: [
+        'Trả về MGU {x/Father(y), y/Father(y)}; Occur check giúp UNIFY chạy tuyến tính O(n)',
+        'THẤT BẠI (fail) do Occur Check phát hiện biến y nằm bên trong Father(y); Occur check làm UNIFY có độ phức tạp bậc hai (quadratic), còn Prolog BỎ Occur Check nên có thể suy diễn UNSOUND',
+        'Thành công với {x/John, y/John} sau khi standardize apart',
+        'Prolog luôn bật Occur Check nên đầy đủ và đúng đắn tuyệt đối',
+      ],
+      answer: 1,
+      explain: 'Khớp Father(y) với x cho x/Father(y), tiếp theo khớp y với x tức y với Father(y) → vi phạm Occur Check nên fail. Occur Check khiến UNIFY tốn O(n^2); Prolog bỏ bước này để nhanh nhưng đánh đổi bằng nguy cơ unsound.',
+    },
+    {
+      q: 'Datalog là gì, và sự khác biệt về khả năng dừng (termination) của Forward Chaining (FOL-FC-ASK) giữa Datalog với KB có ký hiệu hàm (như số học Peano)?',
+      options: [
+        'Datalog là tập definite clause KHÔNG có ký hiệu hàm — số ground fact tối đa là p·n^k nên Forward Chaining LUÔN DỪNG (decidable); còn có ký hiệu hàm (vd S(n)) có thể sinh vô hạn fact và không dừng',
+        'Datalog là logic vị từ có đầy đủ phủ định và tuyển; Forward Chaining không bao giờ dừng trên Datalog',
+        'Datalog bắt buộc phải có ít nhất một ký hiệu hàm; số fact tối đa là O(n)',
+        'Forward Chaining là không đầy đủ (incomplete) đối với cả Datalog lẫn definite clause',
+      ],
+      answer: 0,
+      explain: 'FOL-FC-ASK (dựa trên Generalized Modus Ponens) là sound & complete cho definite clause. Với Datalog (không hàm, p vị từ, n hằng, arity tối đa k), số fact bị chặn bởi p·n^k nên luôn đạt fixed point và dừng.',
+    },
+    {
+      q: 'Trong suy diễn lùi (Backward Chaining / Prolog), vì sao đổi thứ tự viết luật đệ quy path(X,Z) :- path(X,Y), link(Y,Z) lên trước link(X,Z) lại gây lỗi nghiêm trọng, và kỹ thuật nào khắc phục cả vòng lặp vô hạn lẫn tính toán dư thừa?',
+      options: [
+        'Không ảnh hưởng gì vì Prolog tách rời hoàn toàn logic khỏi điều khiển',
+        'Prolog dùng tìm kiếm theo chiều sâu (DFS) thử luật theo đúng thứ tự viết nên bị LẶP VÔ HẠN (incomplete ngay cả trên Datalog); khắc phục bằng Tabling / Memoization (tabled logic programming)',
+        'Gây lỗi vì Prolog không hỗ trợ đệ quy; khắc phục bằng thuật toán Rete',
+        'Gây lỗi do thiếu Skolem function; khắc phục bằng Magic Set',
+      ],
+      answer: 1,
+      explain: 'AIMA Hình 9.9–9.10: Prolog dùng DFS nên rơi vào nhánh đệ quy trái vô hạn nếu đặt luật đệ quy trước, và tốn 877 bước so với 62 bước của FC. Tabled logic programming (memoization) vừa giữ hướng đích vừa đầy đủ cho Datalog.',
+    },
+    {
+      q: 'Khi chuyển câu FOL ∀x [∀y Animal(y) ⇒ Loves(x,y)] ⇒ [∃y Loves(y,x)] sang dạng chuẩn CNF, bước Skolem hóa (Skolemization) phải biến đổi lượng từ tồn tại ∃y ở vế phải như thế nào?',
+      options: [
+        'Thay y bằng một hằng Skolem cố định G để được Loves(G, x)',
+        'Thay y bằng một HÀM Skolem G(x) phụ thuộc vào tất cả các biến lượng từ phổ quát ∀ bao ngoài nó',
+        'Xóa bỏ hoàn toàn lượng từ ∃y và giữ nguyên biến y tự do',
+        'Thay y bằng hàm G(y) phụ thuộc chính nó',
+      ],
+      answer: 1,
+      explain: 'Nếu ∃ nằm trong phạm vi của ∀x, đối tượng tồn tại có thể KHÁC NHAU với từng x, nên bắt buộc phải thay bằng Skolem function G(x) chứa mọi biến ∀ bao ngoài (thay bằng hằng G sẽ làm sai nghĩa thành "cùng một người yêu tất cả mọi người").',
+    },
+    {
+      q: 'Khẳng định nào ĐÚNG về phép giải (Resolution) trong FOL, các chiến lược tìm kiếm và xử lý dấu bằng (=)?',
+      options: [
+        'Binary resolution đứng một mình đã đầy đủ cho FOL mà không cần factoring',
+        'Binary resolution + Factoring là refutation-complete (chứng minh qua Herbrand → Ground Resolution → Lifting Lemma); Input resolution chỉ đầy đủ cho Horn KB, Linear resolution đầy đủ tổng quát; Paramodulation cho thủ tục đầy đủ với dấu bằng',
+        'Demodulation đầy đủ cho FOL có dấu bằng còn Paramodulation thì không',
+        'Chứng minh không kiến tạo (nonconstructive proof) được xử lý bằng cách bỏ Occur Check thay vì dùng Answer Literal',
+      ],
+      answer: 1,
+      explain: 'AIMA Mục 9.5: cần Binary resolution + Factoring mới đầy đủ; nonconstructive proof xử lý bằng Answer literal (¬Kills(w,Tuna) ∨ Answer(w)); Input/Unit resolution chỉ đầy đủ cho Horn, Linear resolution đầy đủ tổng quát; Paramodulation đầy đủ cho equality.',
+    },
+  ],
+
+  ch10_20: [
+    {
+      q: 'Trong biểu diễn phạm trù Chương 10 (AIMA Mục 10.2), vì sao ExhaustiveDecomposition({Americans, Canadians, Mexicans}, NorthAmericans) KHÔNG phải là một Partition, và sự khác nhau giữa Tập hợp (Set) với Bunch là gì?',
+      options: [
+        'Vì tập đó không vét cạn hết người Bắc Mỹ; Set có khối lượng còn Bunch không có khối lượng',
+        'Vì Partition đòi hỏi đồng thời Disjoint VÀ ExhaustiveDecomposition (nhưng có người mang hai quốc tịch nên không Disjoint); Set là khái niệm toán học KHÔNG có khối lượng, còn Bunch là vật thể phức hợp CÓ khối lượng và BunchOf({x}) = x',
+        'Vì PartOf không có tính phản xạ; BunchOf(Apples) đồng nhất với category Apples',
+        'Vì Disjoint đã tự động kéo theo ExhaustiveDecomposition',
+      ],
+      answer: 1,
+      explain: 'Partition(s,c) = Disjoint(s) ∧ ExhaustiveDecomposition(s,c). Người mang song tịch làm mất tính Disjoint. Set trừu tượng không có khối lượng; BunchOf({Apple1, Apple2}) là vật thể phức hợp có tổng khối lượng các quả táo.',
+    },
+    {
+      q: 'Trong Mạng Ngữ nghĩa (Semantic Network, Hình 10.9), ý nghĩa của liên kết hộp đơn (single-boxed link) Legs=2 gắn vào Persons là gì, và cơ chế Default/Overriding hoạt động ra sao?',
+      options: [
+        'Khẳng định bản thân phạm trù Persons có 2 chân; gặp John có 1 chân sẽ làm KB mâu thuẫn không suy diễn được',
+        'Khẳng định thuộc tính của MỌI thành viên (∀x x ∈ Persons ⇒ Legs(x,2)); khi suy diễn đi từ dưới lên, thuật toán dừng ngay ở giá trị cụ thể nhất tìm thấy (vd John có 1 chân), tự động ghi đè mặc định mà không gây mâu thuẫn',
+        'Biểu diễn quan hệ n-ngôi tùy ý kèm đầy đủ phép phủ định ¬ và tuyển ∨',
+        'Chỉ áp dụng cho Description Logic để kiểm tra tính mâu thuẫn trong thời gian hàm mũ',
+      ],
+      answer: 1,
+      explain: 'Single-boxed link mô tả thuộc tính của mọi thành viên category; double-boxed link (HasMother) liên kết mọi thành viên với thành viên của category khác. Semantic net giới hạn ở quan hệ nhị phân, thiếu ¬, ∨, ∃; Description Logic tập trung vào subsumption & classification đa thức.',
+    },
+    {
+      q: 'Theo AIMA Mục 13.1, ba lý do khiến Logic vị từ (FOL) thất bại trong chẩn đoán thực tế là gì, và tác tử hợp lý trong lý thuyết quyết định (Decision Theory) chọn hành động theo nguyên tắc nào?',
+      options: [
+        'Thiếu biến, thiếu lượng từ ∃, thiếu hàm Skolem; chọn hành động có xác suất cao nhất',
+        'Laziness (lười biếng liệt kê ngoại lệ), Theoretical ignorance (thiếu lý thuyết hoàn chỉnh), Practical ignorance (chưa làm đủ xét nghiệm); chọn hành động đạt Maximum Expected Utility (MEU = Probability + Utility)',
+        'Vagueness, Overfitting, Horizon effect; chọn hành động có chi phí nhỏ nhất',
+        'Laziness, Non-monotonicity, Occur check; chọn hành động có độ đúng mờ (degree of truth) bằng 1',
+      ],
+      answer: 1,
+      explain: 'Ba rào cản kinh điển ở AIMA [tr. 463–464]: Laziness, Theoretical ignorance, Practical ignorance. Decision theory = Probability theory + Utility theory, và hành động hợp lý là hành động tối đa hóa độ hữu dụng kỳ vọng (MEU).',
+    },
+    {
+      q: 'Một tác tử gán niềm tin P(a) = 0.4, P(b) = 0.3 và P(a ∨ b) = 0.8. Theo tiên đề Kolmogorov và định lý de Finetti (1931), điều gì xảy ra với tác tử này?',
+      options: [
+        'Hoàn toàn hợp lý vì tổng 0.4 + 0.3 + 0.8 > 1',
+        'Vi phạm Tiên đề 3 của Kolmogorov (P(a ∨ b) = P(a) + P(b) − P(a ∧ b) ≤ 0.7), nên tồn tại một tổ hợp cược khiến tác tử CHẮC CHẮN THUA TIỀN trong mọi tình huống thế giới',
+        'Chỉ sai nếu a và b độc lập tuyệt đối',
+        'Hợp lệ theo lý thuyết xác suất chủ quan (subjectivist)',
+      ],
+      answer: 1,
+      explain: 'Tiên đề 3 đòi hỏi P(a ∨ b) = 0.4 + 0.3 − P(a ∧ b) ≤ 0.7 (nếu bằng 0.8 thì P(a ∧ b) = −0.1 < 0, vô lý). Định lý de Finetti (AIMA Fig 13.2) chứng minh vi phạm tiên đề xác suất sẽ dẫn đến chắc chắn thua lỗ trong trò chơi cược.',
+    },
+    {
+      q: 'Trong ví dụ chẩn đoán viêm màng não (AIMA Mục 13.6): P(s|m) = 0.5, P(m) = 1/50000, P(s) = 1/20. Giá trị P(m|s) theo định lý Bayes là bao nhiêu, và vì sao nên lưu tri thức nhân quả P(s|m) thay vì tri thức chẩn đoán P(m|s)?',
+      options: [
+        'P(m|s) = 0.5; vì P(s|m) luôn dễ tính toán hơn mà không cần prior',
+        'P(m|s) = 1/5000 (0.0002); vì tri thức nhân quả P(effect|cause) ổn định bền vững khi tiên nghiệm P(m) thay đổi (như lúc bùng dịch), còn tri thức chẩn đoán P(m|s) bị lỗi thời ngay',
+        'P(m|s) = 1/20; vì P(m) quá nhỏ nên có thể bỏ qua trong công thức Bayes',
+        'P(m|s) = 1/50000; vì triệu chứng cứng cổ độc lập hoàn toàn với viêm màng não',
+      ],
+      answer: 1,
+      explain: 'Bayes: P(m|s) = P(s|m)·P(m)/P(s) = 0.5 × (1/50000) / (1/20) = 0.0002 = 1/5000. Dù 50% ca viêm màng não bị cứng cổ, bệnh quá hiếm so với triệu chứng. Chiều nhân quả P(s|m) phản ánh cơ chế sinh học nên bất biến khi dịch xảy ra.',
+    },
+    {
+      q: 'Giả thiết độc lập có điều kiện (Conditional Independence) trong mô hình Naive Bayes giúp giảm kích thước bảng xác suất từ bao nhiêu xuống bao nhiêu, và hiện tượng "Explaining Away" trong Mạng Bayes Alarm (Hình 14.2) là gì?',
+      options: [
+        'Giảm từ O(n^2) xuống O(log n); Explaining Away là việc thấy Động đất xảy ra làm TĂNG xác suất có Trộm',
+        'Giảm từ O(2^n) xuống O(n) với n triệu chứng; Explaining Away là khi đã biết Chuông kêu (John & Mary gọi), quan sát thêm Động đất=True giải thích được tiếng chuông nên làm GIẢM MẠNH xác suất có Trộm (từ ~28.4% xuống ~0.33%)',
+        'Giảm từ O(n!) xuống O(2^n); Explaining Away chứng tỏ Burglary và Earthquake độc lập có điều kiện khi đã biết Alarm',
+        'Không giảm kích thước bảng; Explaining Away chỉ có trong hệ luật MYCIN',
+      ],
+      answer: 1,
+      explain: 'Conditional independence phân rã P(Cause, E1..En) = P(Cause)∏P(Ei|Cause), giảm từ O(2^n) xuống O(n). Trong mạng B → A ← E, hai nguyên nhân B và E độc lập tiên nghiệm nhưng PHỤ THUỘC khi biết hệ quả chung A: biết E=True làm giảm mạnh niềm tin vào B.',
+    },
+    {
+      q: 'Vì sao Certainty Factors (MYCIN) không còn được khuyến nghị trong suy luận bất định hiện đại, và giá trị Bel(Heads) theo lý thuyết Dempster-Shafer bằng bao nhiêu nếu chuyên gia chắc chắn 90% đồng xu là công bằng?',
+      options: [
+        'Vì MYCIN quá chậm so với bảng Full Joint; Bel(Heads) = 0.90',
+        'Vì tính truth-functional của MYCIN gây đếm trùng bằng chứng (overcounting), tạo vòng lặp phản hồi và thất bại với Explaining Away; Dempster-Shafer phân biệt ignorance với uncertainty, cho Bel(Heads) = 0.9 × 0.5 = 0.45 (khoảng [0.45, 0.55])',
+        'Vì MYCIN không chạy được trên cây đơn liên (polytree); Bel(Heads) = 0.50',
+        'Vì MYCIN không có công thức kết hợp hai giá trị trái dấu; Bel(Heads) = 0.00',
+      ],
+      answer: 1,
+      explain: 'AIMA Mục 14.7 [tr. 524–526]: MYCIN chỉ tương đương Bayes trên mạng polytree thuần chẩn đoán/nhân quả, còn lại sai do overcounting và không xử lý được intercausal reasoning. Dempster-Shafer cho Bel(Heads) = 0.9×0.5 = 0.45, để lại khoảng bất định 0.10.',
+    },
+    {
+      q: 'Theo AIMA Mục 14.7, Fuzzy Logic (Logic mờ) thực chất xử lý vấn đề gì, và với T(Tall) = 0.6 thì giá trị của câu mâu thuẫn T(Tall ∧ ¬Tall) theo quy tắc mờ chuẩn bằng bao nhiêu?',
+      options: [
+        'Xử lý bất định xác suất về thế giới (uncertainty); T(Tall ∧ ¬Tall) = 0.0',
+        'Xử lý tính mơ hồ ngôn ngữ (vagueness / degree of truth — trực giao với xác suất); T(Tall ∧ ¬Tall) = min(0.6, 1 − 0.6) = 0.4 ≠ 0 (minh họa nhược điểm truth-functional)',
+        'Xử lý sự thiếu hiểu biết (ignorance); T(Tall ∧ ¬Tall) = max(0.6, 0.4) = 0.6',
+        'Xử lý bài toán lập kế hoạch; T(Tall ∧ ¬Tall) = 0.6 × 0.4 = 0.24',
+      ],
+      answer: 1,
+      explain: 'Fuzzy logic gán degree of truth (vagueness), hoàn toàn trực giao với degree of belief (xác suất). Luật chuẩn T(A∧B)=min, T(A∨B)=max, T(¬A)=1−T(A) mang tính truth-functional nên T(A ∧ ¬A) = min(0.6, 0.4) = 0.4 thay vì 0.',
+    },
+    {
+      q: 'Trong mô hình nơ-ron McCulloch-Pitts và Perceptron đơn lớp (AIMA Mục 20.5), khẳng định nào ĐÚNG về trọng số ngưỡng (bias), yêu cầu hàm kích hoạt và giới hạn biểu diễn?',
+      options: [
+        'Bias W_0 nối với đầu vào a_0 = +1; hàm kích hoạt phải tuyến tính; Perceptron đơn lớp học được XOR nhưng không học được Majority',
+        'Bias W_0 nối với đầu vào cố định a_0 = −1; hàm kích hoạt bắt buộc phải PHI TUYẾN (nếu không cả mạng sụp thành hàm tuyến tính); Perceptron đơn lớp chỉ tách được dữ liệu linearly separable nên học được AND, OR, Majority nhưng KHÔNG biểu diễn được XOR',
+        'Bias W_0 nối với a_0 = 0; Perceptron dùng Sigmoid có thể biểu diễn chính xác hàm XOR chỉ với 1 lớp không có nơ-ron ẩn',
+        'Mạng Feed-forward có bộ nhớ ngắn hạn nhờ chu trình hồi tiếp, còn mạng Recurrent không có trạng thái nội',
+      ],
+      answer: 1,
+      explain: 'AIMA [tr. 737–741]: đầu vào bias cố định a_0 = −1 đặt ngưỡng thực W_0; activation phải phi tuyến; Perceptron là bộ phân tách tuyến tính (linear separator) nên không thể phân tách XOR (Hình 20.20c).',
+    },
+    {
+      q: 'Trong thuật toán Lan truyền ngược (Backpropagation, AIMA Eq. 20.14–20.16) cho mạng đa lớp dùng hàm Sigmoid g(x) = 1/(1+e^(−x)), công thức sai số điều chỉnh Δ_j ở nơ-ron ẩn j và định lý xấp xỉ phổ quát phát biểu thế nào?',
+      options: [
+        'Δ_j = (y_j − a_j) · x_j; cần ít nhất 4 lớp ẩn mới biểu diễn được hàm liên tục',
+        'Δ_j = g\'(in_j) · Σ_i W_{j,i}·Δ_i (với g\' = g(1−g)) và cập nhật W_{k,j} ← W_{k,j} + α·a_k·Δ_j; chỉ cần 1 lớp ẩn đủ lớn để xấp xỉ tùy ý mọi hàm liên tục (2 lớp cho cả hàm gián đoạn)',
+        'Δ_j = Σ_i Δ_i không cần đạo hàm g\'; mạng càng nhiều nơ-ron ẩn càng không bao giờ bị overfitting',
+        'W_{k,j} ← W_{k,j} − α·(y − a)·x_k; một epoch là một lần cập nhật cho đúng một mẫu dữ liệu duy nhất',
+      ],
+      answer: 1,
+      explain: 'AIMA [tr. 744–748]: output có Δ_i = g\'(in_i)(y_i − a_i), ẩn nhận lỗi truyền ngược Δ_j = g\'(in_j) Σ_i W_{j,i}Δ_i, và W ← W + α·a·Δ. Một lớp ẩn đủ lớn xấp xỉ mọi hàm liên tục; quá nhiều unit gây overfitting nên cần chọn kiến trúc bằng cross-validation.',
+    },
+  ],
+};
